@@ -1,0 +1,26 @@
+import streamlit as st
+
+st.title("Usama Aslub")
+st.header("Enter unit for Temperature")
+temp=st.radio("Select one",("Kelvin","Celsius","Fahrenheit"))
+
+
+temp_no=st.number_input(f"Enter Temperature in {temp}")
+if st.button("Convert"):
+    if temp=="Kelvin":
+        cel= temp_no-273.15
+        st.write(f"Celsius Temperature: {round(cel, 2)}")
+        Fah = (temp_no - 273.15) * 9 / 5 + 32
+        st.write(f"Fahrenheit Temperature: {round(Fah, 2)}")
+    elif temp=="Celsius":
+        Kel = temp_no+273.15
+        st.write(f"Kelvin Temperature: {round(Kel,2)}")
+        Fahr = (temp_no * 9 / 5) + 32
+        st.write(f"Fahrenheit Temperature: {round(Fahr,2)}")
+    else:
+        Cel_fah = (temp_no-32) * 5 / 9
+        st.write(f"Celsius Temperature: {round(Cel_fah)}")
+        Kel_fah = (temp_no-32) * 5 / 9 + 273.15
+        st.write(f"Kelvin Temperature: {round(Kel_fah,2)}")
+else:
+    st.error("Enter Value")
